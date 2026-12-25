@@ -1,0 +1,34 @@
+{
+  "name": "agent-crud-app",
+  "version": "1.0.0",
+  "private": true,
+  "packageManager": "pnpm@12.29.0",
+  "scripts": {
+    "dev": "pnpm -r --parallel dev",
+    "build": "pnpm -r build",
+    "build:demo": "pnpm --filter backend build && pnpm --filter frontend build:demo",
+    "test": "pnpm -r test",
+    "test:integration": "pnpm --filter backend test:integration",
+    "lint": "pnpm -r lint",
+    "typecheck": "pnpm --filter backend build && pnpm -r typecheck",
+    "format": "biome check --write .",
+    "format:check": "biome check .",
+    "infra:up": "docker compose -f infra/docker-compose.yml up -d --wait",
+    "infra:observability": "docker compose -f infra/docker-compose.yml --profile langfuse up -d",
+    "infra:down": "docker compose -f infra/docker-compose.yml --profile langfuse down",
+    "infra:logs": "docker compose -f infra/docker-compose.yml --profile langfuse logs -f",
+    "db:generate": "pnpm --filter backend db:generate",
+    "db:migrate": "pnpm --filter backend db:migrate",
+    "db:push": "pnpm --filter backend db:push",
+    "db:reset": "pnpm --filter backend db:reset",
+    "db:seed": "pnpm --filter backend db:seed",
+    "compose": "docker compose -f docker-compose.yml up -d",
+    "compose:down": "docker compose -f docker-compose.yml down"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.6.12"
+  }
+}

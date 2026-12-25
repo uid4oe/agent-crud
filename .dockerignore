@@ -1,0 +1,14 @@
+**/node_modules
+**/dist
+.git
+.gitignore
+.firebase
+.vite
+coverage
+infra
+*.md
+*.log
+.env
+.env.*
+!.env.example
+.DS_Store

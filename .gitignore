@@ -1,0 +1,30 @@
+node_modules
+dist
+*.log
+.DS_Store
+
+# Environment files
+.env
+.env.*
+!.env.example
+.env.local
+*.local
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Build & cache
+.vite/
+.eslintcache
+coverage/
+*.tsbuildinfo
+
+# Firebase local cache
+.firebase/
+firebase-debug*.log
+
+# OS
+Thumbs.db

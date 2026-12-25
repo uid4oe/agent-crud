@@ -1,0 +1,29 @@
+{
+  "name": "Agent CRUD — Multi-Agent Workspace",
+  "short_name": "Agent CRUD",
+  "description": "Multi-agent AI workspace for managing tasks, notes, and goals with streaming chat, live tool execution traces, and interactive Kanban boards.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f0f4f9",
+  "theme_color": "#6750A4",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

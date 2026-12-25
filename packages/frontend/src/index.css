@@ -1,0 +1,396 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 224 71% 4%;
+    --border: 220 13% 91%;
+    --radius: 0.5rem;
+
+    --surface: #f0f4f9;
+    --surface-hover: #e8eaed;
+    --surface-code: #e2e6ea;
+    --purple-rgb: 232 222 248;
+    --purple-foreground: #1d192b;
+    --purple-hover: #dfd2f6;
+    --purple-text-rgb: 103 80 164;
+    --sidebar-active: #d3e3fd;
+    --sidebar-active-foreground: #041e49;
+    --ink: #1f1f1f;
+    --ink-secondary: #444746;
+    --ink-faded: #5f6368;
+    --ink-hover: #333333;
+  }
+}
+
+@layer base {
+  * {
+    border-color: hsl(var(--border));
+  }
+
+  body {
+    background-color: hsl(var(--background));
+    color: hsl(var(--foreground));
+    font-family:
+      ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  button:focus-visible,
+  a:focus-visible,
+  select:focus-visible,
+  input:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid rgb(var(--purple-text-rgb));
+    outline-offset: 2px;
+  }
+}
+
+/* Refined thin scrollbars */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(107, 114, 128, 0.25) transparent;
+}
+
+*::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+*::-webkit-scrollbar-thumb {
+  background-color: rgba(107, 114, 128, 0.25);
+  border-radius: 9999px;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(107, 114, 128, 0.45);
+}
+
+/* Chat message entrance animation */
+@keyframes message-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-message-in {
+  animation: message-in 0.28s ease-out;
+}
+
+/* Typing indicator */
+@keyframes typing-dot {
+  0%,
+  60%,
+  100% {
+    opacity: 0.3;
+    transform: scale(0.8);
+  }
+  30% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.animate-typing-dot {
+  animation: typing-dot 1.4s ease-in-out infinite;
+}
+
+/* Inline streaming caret */
+@keyframes streaming-caret {
+  0%,
+  100% {
+    opacity: 0.85;
+  }
+  50% {
+    opacity: 0.2;
+  }
+}
+
+.streaming-markdown > :last-child:is(p, h1, h2, h3, h4, h5, h6)::after,
+.streaming-markdown > blockquote:last-child > :last-child:is(p, h1, h2, h3, h4, h5, h6)::after,
+.streaming-markdown
+  > :is(ul, ol):last-child
+  > li:last-child:not(:has(> p, > ul, > ol, > [data-code-block]))::after,
+.streaming-markdown > :is(ul, ol):last-child > li:last-child > p:last-child::after,
+.streaming-markdown
+  > :is(ul, ol):last-child
+  > li:last-child
+  > :is(ul, ol):last-child
+  > li:last-child:not(:has(> p, > ul, > ol, > [data-code-block]))::after,
+.streaming-markdown
+  > :is(ul, ol):last-child
+  > li:last-child
+  > :is(ul, ol):last-child
+  > li:last-child
+  > p:last-child::after,
+.streaming-markdown
+  > :is(ul, ol):last-child
+  > li:last-child
+  > :is(ul, ol):last-child
+  > li:last-child
+  > :is(ul, ol):last-child
+  > li:last-child:not(:has(> p, > ul, > ol, > [data-code-block]))::after,
+.streaming-markdown
+  > :is(ul, ol):last-child
+  > li:last-child
+  > :is(ul, ol):last-child
+  > li:last-child
+  > :is(ul, ol):last-child
+  > li:last-child
+  > p:last-child::after,
+.streaming-markdown > [data-code-block]:last-child > pre > code::after,
+.streaming-markdown
+  > :is(ul, ol):last-child
+  > li:last-child
+  > [data-code-block]:last-child
+  > pre
+  > code::after {
+  content: "";
+  display: inline-block;
+  width: 0.42rem;
+  height: 0.95em;
+  margin-left: 0.25rem;
+  vertical-align: -0.12em;
+  border-radius: 2px;
+  background-color: #8e918f;
+  animation: streaming-caret 1s ease-in-out infinite;
+}
+
+/* Unified card action pill: inline on phones & touch tablets, straddling top-right border on hover-capable sm+ (clear of both adjacent cards and card header badges) */
+.card-action-pill {
+  display: flex;
+  align-items: center;
+  gap: 0.125rem;
+  flex-shrink: 0;
+  transition: opacity 150ms ease;
+}
+
+@media (pointer: coarse) {
+  .card-action-pill {
+    gap: 0.25rem;
+  }
+}
+
+.card-action-pill:empty {
+  display: none;
+}
+
+.task-card-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.375rem;
+}
+
+.task-card-header > .card-action-pill {
+  margin-left: auto;
+}
+
+@media (hover: none) {
+  .task-card-header:has(> .card-action-pill:not(:empty)) {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    column-gap: 0.5rem;
+    row-gap: 0.375rem;
+  }
+
+  .task-card-header:has(> .card-action-pill:not(:empty)) > .task-card-status {
+    grid-row: 2;
+    grid-column: 1 / -1;
+    justify-self: start;
+  }
+
+  .task-card-header:has(> .card-action-pill:not(:empty)) > .card-action-pill {
+    grid-row: 1;
+    grid-column: 2;
+    justify-self: end;
+    margin-left: 0;
+  }
+}
+
+@media (min-width: 640px) and (hover: hover) {
+  .card-action-pill {
+    position: absolute;
+    top: -0.75rem;
+    right: 0.625rem;
+    z-index: 10;
+    border-radius: 9999px;
+    background-color: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(4px);
+    border: 1px solid rgba(229, 231, 235, 0.9);
+    padding: 0.0625rem 0.25rem;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .group:hover .card-action-pill,
+  .group:focus-within .card-action-pill {
+    opacity: 1;
+    pointer-events: auto;
+  }
+}
+
+/* Hide scrollbar for sidebar */
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+/* Disable tap highlight on mobile */
+a,
+button,
+[role="button"] {
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Entity card entrance animation */
+@keyframes card-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-card-in {
+  animation: card-in 0.32s ease-out backwards;
+  animation-delay: var(--card-delay, 0ms);
+}
+
+/* Entity highlight pulse (keeps card-in in animation-name list so clearing data-entity-highlight never replays entrance) */
+@keyframes entity-highlight {
+  0% {
+    box-shadow: 0 0 0 0 rgba(103, 80, 164, 0.45);
+  }
+  40% {
+    box-shadow: 0 0 0 6px rgba(103, 80, 164, 0.18);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(103, 80, 164, 0);
+  }
+}
+
+[data-entity-highlight="true"] {
+  animation: entity-highlight 0.8s ease-out 0ms 2;
+  border-radius: 1rem;
+  outline: 2px solid rgba(103, 80, 164, 0.8);
+  outline-offset: 2px;
+}
+
+.animate-card-in[data-entity-highlight="true"] {
+  animation:
+    card-in 0.32s ease-out var(--card-delay, 0ms) backwards,
+    entity-highlight 0.8s ease-out 0ms 2;
+}
+
+/* Panel content fade on tab switch */
+@keyframes panel-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.animate-panel-fade {
+  animation: panel-fade-in 0.22s ease-out;
+}
+
+/* Demo intro countdown bar */
+@keyframes demo-intro-countdown {
+  from {
+    transform: scaleX(1);
+  }
+  to {
+    transform: scaleX(0);
+  }
+}
+
+/* Container-aware Kanban grids prevent card overflow across sidebar & panel widths */
+.kanban-container {
+  container-type: inline-size;
+}
+
+.kanban-cols-3 {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+@container (min-width: 620px) {
+  .kanban-cols-3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.kanban-row-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.875rem;
+}
+
+@container (min-width: 480px) {
+  .kanban-row-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@container (min-width: 740px) {
+  .kanban-row-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.welcome-container {
+  container-type: inline-size;
+}
+
+.welcome-suggestions-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+@container (min-width: 340px) {
+  .welcome-suggestions-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@container (min-width: 680px) {
+  .welcome-suggestions-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+    scroll-behavior: auto !important;
+  }
+}
